@@ -1,0 +1,846 @@
+name: Import Player Photos Batch 1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and organize Batch 1 player photos
+        run: |
+          BASE="BC Girls Lax/Players"
+          mkdir -p "$BASE"
+
+          fetch() {
+            local url="$1"
+            local out="$2"
+            mkdir -p "$(dirname "$out")"
+            curl -fsSL "$url" -o "$out"
+          }
+
+          # Sancilio, Elizabeth
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/7B.jpg/:/rs=w:2046,h:1366" "$BASE/Elizabeth Sancilio/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_7432.jpg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Elizabeth Sancilio/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0833.jpeg/:/cr=t:0%25,l:31.08%25,w:37.85%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Elizabeth Sancilio/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-fb16c1b.jpeg/:/rs=w:647,cg:true,m" "$BASE/Elizabeth Sancilio/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0746-40e6a10.JPG/:/cr=t:5.36%25,l:7.79%25,w:44.65%25,h:89.29%25/rs=w:740,h:987,cg:true,m" "$BASE/Elizabeth Sancilio/2023 Mod Black - Image 3.jpg"
+
+          # Eick, Charleigh
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/04-01-2025%20-%20BC%20JV%20Lax%20v%20Guilderland-35.jpg/:/rs=w:1160,h:774" "$BASE/Charleigh Eick/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Char%204-29.png/:/cr=t:0%25,l:22.61%25,w:54.79%25,h:100%25/rs=w:2560,h:3413" "$BASE/Charleigh Eick/2026 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-7f405f8.jpeg/:/rs=w:440,cg:true,m" "$BASE/Charleigh Eick/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Charleigh Eick/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Charleigh Eick/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0845.jpeg/:/cr=t:0%25,l:37.29%25,w:42.38%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Charleigh Eick/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/CHARLEIGH-b19d2a5.jpg/:/rs=w:740,cg:true,m" "$BASE/Charleigh Eick/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/PW1A4526.jpg/:/cr=t:20.46%25,l:11.17%25,w:29.13%25,h:58.24%25/rs=w:740,h:987,cg:true,m" "$BASE/Charleigh Eick/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Copy%20of%2003-29-2025_BC%20JV%20Lax%20v%20BH-BL--55c4e8a.jpeg/:/cr=t:0%25,l:24.97%25,w:50.06%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Charleigh Eick/2027 Varsity - Image 2.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0340-55203ea.JPG/:/cr=t:21.5%25,l:42.17%25,w:23.37%25,h:46.73%25/rs=w:740,h:987,cg:true,m" "$BASE/Charleigh Eick/2027 Varsity - Image 3.jpg"
+
+          # Megahey, Molly
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/04-21-2025%20-%20JV%20Lax%20v%20Suffern-6.jpg/:/cr=t:0%25,l:19.58%25,w:50.06%25,h:100%25/rs=w:1160,h:1547" "$BASE/Molly Megahey/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-4eeece3.jpeg/:/rs=w:740,cg:true,m" "$BASE/Molly Megahey/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0849.jpeg/:/cr=t:0%25,l:18.56%25,w:42.49%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Molly Megahey/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/molls%204-29.jpg/:/cr=t:0%25,l:24.82%25,w:50.36%25,h:100%25/rs=w:2560,h:3413" "$BASE/Molly Megahey/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/molly%20and%20lucy3.png/:/cr=t:0%25,l:21.88%25,w:56.25%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Molly Megahey/2026 Varsity - Image 6.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/molly.PNG/:/cr=t:5.89%25,l:0%25,w:100%25,h:88.22%25/rs=w:740,h:987,cg:true" "$BASE/Molly Megahey/2022 Mod Black - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/MOLLY-3a685c7.jpg/:/rs=w:740,cg:true,m" "$BASE/Molly Megahey/2027 Varsity - Profile Pic.jpg"
+          cp "$BASE/Molly Megahey/2026 Varsity - Image 6.png" "$BASE/Molly Megahey/2027 Varsity - Image 1.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/PW1A6955.jpeg/:/cr=t:7.63%25,l:21.09%25,w:42.95%25,h:84.75%25/rs=w:740,h:987,cg:true,m" "$BASE/Molly Megahey/2027 Varsity - Image 2.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/mols%2023.png/:/cr=t:16.22%25,l:38.13%25,w:49.89%25,h:67.57%25/rs=w:740,h:987,cg:true,m" "$BASE/Molly Megahey/2027 Varsity - Image 3.png"
+          cp "$BASE/Molly Megahey/2026 Varsity - Image 6.png" "$BASE/Molly Megahey/2027 Varsity - Image 6.png"
+
+          # Crellin, Gabby
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/0CB8FEF6-FE14-4A6D-BB5F-2F40D60F0AEB.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Gabby Crellin/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20crellin.png/:/rs=w:370,cg:true,m" "$BASE/Gabby Crellin/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0796.jpeg/:/rs=w:740,cg:true,m" "$BASE/Gabby Crellin/2024 Varsity - Profile Pic.jpeg"
+
+          # Holstein, Lylian
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/1.png/:/cr=t:0%25,l:0%25,w:86.86%25,h:100%25/rs=w:392,h:523,cg:true" "$BASE/Lylian Holstein/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/8-d6fb34c.jpg/:/rs=w:2046,h:1059" "$BASE/Lylian Holstein/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0866.jpeg/:/cr=t:0%25,l:29.79%25,w:41.91%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lylian Holstein/2024 Mod Black - Profile Pic.jpeg"
+
+          # Palella, Emilia
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/1%20Palle-fc1bb47.jpg/:/cr=t:0%25,l:13.79%25,w:60.82%25,h:100%25/rs=w:2320,h:3093" "$BASE/Emilia Palella/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Emi%204-29.jpg/:/cr=t:0%25,l:32.78%25,w:48.13%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Emilia Palella/2026 Varsity - Profile Pic.jpg"
+          cp "$BASE/Emilia Palella/2026 Varsity - Profile Pic.jpg" "$BASE/Emilia Palella/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3481.jpeg/:/cr=t:0%25,l:25.03%25,w:49.94%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Emilia Palella/2027 Varsity - Image 1.jpeg"
+
+          # Siegel, Anna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/10-6942c79.JPG/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:2320,h:1547" "$BASE/Anna Siegel/2025 Mod Black - Profile Pic.jpg"
+
+          # Daggett, Addison
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/103281F5-E6F2-4E03-846C-EB03BD51C2FD.jpeg/:/cr=t:0%25,l:0.28%25,w:99.43%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Addison Daggett/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20dagget-93a079c.jpg/:/rs=w:370,cg:true,m" "$BASE/Addison Daggett/2022 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0785.jpeg/:/cr=t:0%25,l:41.14%25,w:42.78%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Addison Daggett/2024 Varsity - Profile Pic.jpeg"
+
+          # Rauch, Ashlynn
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/11-6bf0be2.JPG/:/rs=w:2320,h:1547" "$BASE/Ashlynn Rauch/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0925.jpeg/:/cr=t:0.01%25,l:16.97%25,w:46.3%25,h:99.99%25/rs=w:740,h:987,cg:true,m" "$BASE/Ashlynn Rauch/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV9-1f0f3e3.JPG/:/cr=t:0%25,l:18.11%25,w:63.78%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ashlynn Rauch/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Ashlynn Rauch/2026 JV - Profile Pic.jpg" "$BASE/Ashlynn Rauch/2027 JV - Profile Pic.jpg"
+
+          # ONeill, Katherine
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/11b.jpg/:/cr=t:0%25,l:25.32%25,w:27.98%25,h:100%25/rs=w:2320,h:3093" "$BASE/Katherine ONeill/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/24.png/:/cr=t:0.23%25,l:0%25,w:100%25,h:99.54%25/rs=w:377,h:503,cg:true" "$BASE/Katherine ONeill/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/O'Neill%202024.png/:/rs=w:740,h:987,cg:true,m/cr=w:740,h:987" "$BASE/Katherine ONeill/2024 Mod Black - Profile Pic.png"
+
+          # DeSanti, Catherine
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/12.png/:/cr=t:0.82%25,l:0%25,w:100%25,h:98.36%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Catherine DeSanti/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Desaati%204-29.jpg/:/cr=t:0%25,l:31.36%25,w:50.21%25,h:100%25/rs=w:2560,h:3413" "$BASE/Catherine DeSanti/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/desanti%20cather%2024.jpeg/:/rs=w:740,cg:true,m" "$BASE/Catherine DeSanti/2024 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/PW1A6048.jpg/:/rs=w:2320,h:1652" "$BASE/Catherine DeSanti/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/Bethlehem%20G%20Soccer%20-%2057.jpg/:/rs=w:740,cg:true,m" "$BASE/Catherine DeSanti/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Catherine.jpg/:/cr=t:10.25%25,l:0%25,w:100%25,h:71.41%25/rs=w:740,h:740,cg:true" "$BASE/Catherine DeSanti/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/17C.jpg/:/cr=t:21.35%25,l:38.86%25,w:34.1%25,h:56.18%25/rs=w:740,h:987,cg:true,m" "$BASE/Catherine DeSanti/2027 Varsity - Image 2.jpg"
+
+          # Bailey, Jade
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/12b.JPG/:/rs=w:2046,h:1364" "$BASE/Jade Bailey/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0689.JPG/:/cr=t:0%25,l:28.33%25,w:50.01%25,h:100%25/rs=w:2560,h:3413" "$BASE/Jade Bailey/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Jade Bailey/2026 JV - Profile Pic.jpg" "$BASE/Jade Bailey/2027 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0919.jpeg/:/cr=t:0%25,l:34.61%25,w:41.98%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Jade Bailey/2024 Mod Orange - Profile Pic.jpeg"
+
+          # Bosko, Sage
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/14.png/:/cr=t:0%25,l:8.38%25,w:83.24%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Sage Bosko/2023 Mod Orange - Profile Pic.png"
+
+          # Orzechowski, Lola
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/15.JPG/:/rs=w:2046,h:1364" "$BASE/Lola Orzechowski/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0926.jpeg/:/cr=t:0%25,l:16.7%25,w:42.45%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lola Orzechowski/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV7-32a6f8e.JPG/:/cr=t:0%25,l:3.98%25,w:64.92%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lola Orzechowski/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Lola Orzechowski/2026 JV - Profile Pic.jpg" "$BASE/Lola Orzechowski/2027 JV - Profile Pic.jpg"
+
+          # Billotto, Ellie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/15B-7dd746d.jpg/:/rs=w:2320,h:1665" "$BASE/Ellie Billotto/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/billote%20ellie%2C%202024.png/:/cr=t:0%25,l:22.5%25,w:55%25,h:99.99%25/rs=w:740,h:987,cg:true,m" "$BASE/Ellie Billotto/2024 Mod Black - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/billotto%2C%20el.png/:/cr=t:0%25,l:5.96%25,w:88.08%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Ellie Billotto/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ellie%204-29.jpg/:/cr=t:0%25,l:22.9%25,w:54.2%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ellie Billotto/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/14.jpg/:/rs=w:546,cg:true,m" "$BASE/Ellie Billotto/2027 Varsity - Profile Pic.jpg"
+
+          # Sahu, Ayanna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/16_.JPG/:/rs=w:2046,h:1364" "$BASE/Ayanna Sahu/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0928.jpeg/:/rs=w:740,cg:true,m" "$BASE/Ayanna Sahu/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV16-fd51134.JPG/:/cr=t:0%25,l:28.12%25,w:41.54%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ayanna Sahu/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Ayanna Sahu/2026 JV - Profile Pic.jpg" "$BASE/Ayanna Sahu/2027 JV - Profile Pic.jpg"
+
+          # Logsdon, Sydney
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/16-ad0ad98.JPG/:/cr=t:0%25,l:38.88%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Sydney Logsdon/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV18-1f3b50f.JPG/:/cr=t:0%25,l:6%25,w:68.99%25,h:100%25/rs=w:2560,h:3413" "$BASE/Sydney Logsdon/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Sydney Logsdon/2026 JV - Profile Pic.jpg" "$BASE/Sydney Logsdon/2027 JV - Profile Pic.jpg"
+
+          # Leddy, Grace
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/17-e35f21c.JPG/:/cr=t:0%25,l:43.99%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Grace Leddy/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/GRACE2.jpeg/:/cr=t:0%25,l:25.16%25,w:49.69%25,h:100%25/rs=w:2560,h:3413" "$BASE/Grace Leddy/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Grace Leddy/2026 Mod - Profile Pic.jpeg" "$BASE/Grace Leddy/2027 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/17.JPG/:/cr=t:0%25,l:40.55%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Grace Leddy/2027 JV - Image 2.jpg"
+
+          # Pokabla, Zoe
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/17.png/:/cr=t:0%25,l:2.72%25,w:94.55%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Zoe Pokabla/2023 Mod Orange - Profile Pic.png"
+
+          # Richter, Jill
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/18-13729f2.jpg/:/cr=t:0%25,l:22.08%25,w:55.84%25,h:100%25/rs=w:2320,h:3093" "$BASE/Jill Richter/2022 Mod Orange - Profile Pic.jpg"
+          cp "$BASE/Jill Richter/2022 Mod Orange - Profile Pic.jpg" "$BASE/Jill Richter/2025 JV - Profile Pic.jpg"
+
+          # Ajdarpasic, Aliana
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/18.png/:/cr=t:0%25,l:0%25,w:89.9%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Aliana Ajdarpasic/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/adjia%202024.png/:/cr=t:17.53%25,l:24.33%25,w:33.77%25,h:64.94%25/rs=w:740,h:987,cg:true,m" "$BASE/Aliana Ajdarpasic/2024 Mod Black - Profile Pic.png"
+
+          # Lawlor, Sophie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/19-ad94c89.jpeg/:/cr=t:0%25,l:15.95%25,w:47.86%25,h:100%25/rs=w:1160,h:1547" "$BASE/Sophie Lawlor/2025 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0911.jpeg/:/cr=t:0%25,l:19.75%25,w:42.67%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Sophie Lawlor/2024 Mod Orange - Profile Pic.jpeg"
+
+          # Dwyer, Laney
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/2.JPG/:/rs=w:2046,h:1364" "$BASE/Laney Dwyer/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0917.jpeg/:/cr=t:0%25,l:28.48%25,w:43.04%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Laney Dwyer/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV12-b95e145.JPG/:/cr=t:0%25,l:19.27%25,w:61.46%25,h:100%25/rs=w:2560,h:3413" "$BASE/Laney Dwyer/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Laney Dwyer/2026 JV - Profile Pic.jpg" "$BASE/Laney Dwyer/2027 JV - Profile Pic.jpg"
+
+          # Warner, Lila
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/2.png/:/cr=t:0%25,l:4.59%25,w:90.81%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Lila Warner/2022 Mod Orange - Profile Pic.png"
+          cp "$BASE/Lila Warner/2022 Mod Orange - Profile Pic.png" "$BASE/Lila Warner/2023 Mod Orange - Profile Pic.png"
+
+          # Flaum, Sophie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/21.png/:/cr=t:0.5%25,l:0%25,w:100%25,h:99%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Sophie Flaum/2023 Mod Orange - Profile Pic.png"
+
+          # Pauze, Julia
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/21D-a625a5b.jpg/:/cr=t:0%25,l:8.01%25,w:50.06%25,h:100%25/rs=w:1160,h:1547" "$BASE/Julia Pauze/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0918.jpeg/:/cr=t:0%25,l:20.21%25,w:43.73%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Julia Pauze/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Pauze%204-29.jpg/:/cr=t:0%25,l:26.2%25,w:57.89%25,h:100%25/rs=w:2560,h:3413" "$BASE/Julia Pauze/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/Bethlehem%20G%20Soccer%20-%20108.jpg/:/rs=w:740,cg:true,m" "$BASE/Julia Pauze/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3483-2cfa7b7.jpeg/:/cr=t:0%25,l:15.12%25,w:50.8%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Julia Pauze/2027 Varsity - Image 1.jpeg"
+
+          # Hosford, Phoebe
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%2013.png/:/rs=w:370,cg:true,m" "$BASE/Phoebe Hosford/2022 Varsity - Profile Pic.png"
+
+          # Owens, Maire
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%2018.png/:/rs=w:370,cg:true,m" "$BASE/Maire Owens/2022 Varsity - Profile Pic.png"
+
+          # Rounds, Madeline
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%2020%20copy.png/:/rs=w:370,cg:true,m" "$BASE/Madeline Rounds/2022 Varsity - Profile Pic.png"
+
+          # DelBene, Rowan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%2022_.png/:/rs=w:370,cg:true,m" "$BASE/Rowan DelBene/2022 Varsity - Profile Pic.png"
+
+          # Pocoroba, Maria
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%205.png/:/rs=w:370,cg:true,m" "$BASE/Maria Pocoroba/2022 Varsity - Profile Pic.png"
+
+          # Conway, Maeve J
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20conway.png/:/rs=w:370,cg:true,m" "$BASE/Maeve J Conway/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/conway%20copy.jpg/:/rs=w:711,cg:true,m" "$BASE/Maeve J Conway/2024 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Smiling%20Bethlehem%20Lacrosse%20Player-2.jpeg/:/rs=w:740,cg:true,m" "$BASE/Maeve J Conway/2023 Varsity - Profile Pic.jpeg"
+
+          # Donovan, Riley
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20dono.png/:/rs=w:370,cg:true,m" "$BASE/Riley Donovan/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Sunlit%20Bethlehem%20Lacrosse%20Portrait-2.jpeg/:/cr=t:0.04%25,l:0%25,w:100%25,h:99.93%25/rs=w:712,h:949,cg:true" "$BASE/Riley Donovan/2023 Varsity - Profile Pic.jpeg"
+
+          # Eick, Avery
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20eick%20.jpg/:/rs=w:370,cg:true,m" "$BASE/Avery Eick/2022 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/avery.jpg/:/cr=t:14.83%25,l:21.86%25,w:54.35%25,h:51.74%25/rs=w:1160,h:1547" "$BASE/Avery Eick/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9666.jpg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Avery Eick/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0800.jpeg/:/cr=t:0%25,l:18.62%25,w:43.19%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Avery Eick/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Star%20in%20Front%20of%20the%20Goal.jpeg/:/cr=t:0.02%25,l:0%25,w:100%25,h:99.96%25/rs=w:617,h:823,cg:true" "$BASE/Avery Eick/2023 Varsity - Profile Pic.jpeg"
+
+          # Hartson, Lexi
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20hart.png/:/rs=w:370,cg:true,m" "$BASE/Lexi Hartson/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0781.jpeg/:/cr=t:0%25,l:6.33%25,w:43.57%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lexi Hartson/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lexi.jpg/:/cr=t:16.69%25,l:17.24%25,w:64.94%25,h:61.82%25/rs=w:1160,h:1547" "$BASE/Lexi Hartson/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_9347-82cb693.JPG/:/cr=t:7.63%25,l:18.81%25,w:42.38%25,h:84.75%25/rs=w:740,h:987,cg:true,m" "$BASE/Lexi Hartson/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Sunlit%20Bethlehem%20Lacrosse%20Portrait.jpeg/:/cr=t:0.01%25,l:0%25,w:100%25,h:99.97%25/rs=w:740,h:987,cg:true" "$BASE/Lexi Hartson/2023 Varsity - Profile Pic.jpeg"
+
+          # Klein, Sophie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20klien.png/:/rs=w:370,cg:true,m" "$BASE/Sophie Klein/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Smiling%20Lacrosse%20Player%20in%20Goal%20Frame.jpeg/:/cr=t:0%25,l:0.05%25,w:99.9%25,h:100%25/rs=w:512,h:683,cg:true" "$BASE/Sophie Klein/2023 Varsity - Profile Pic.jpeg"
+
+          # Marotta, Caroline
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20marotta.png/:/rs=w:370,cg:true,m" "$BASE/Caroline Marotta/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/4C7FECCF-E07F-4EF8-A940-75D3A4D978F7.jpeg/:/cr=t:0.03%25,l:0%25,w:100%25,h:99.93%25/rs=w:740,h:987,cg:true" "$BASE/Caroline Marotta/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0780.jpeg/:/cr=t:0%25,l:24.72%25,w:42.89%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Caroline Marotta/2024 Varsity - Profile Pic.jpeg"
+
+          # Palella, Nina
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20pal-6073952.png/:/rs=w:370,cg:true,m" "$BASE/Nina Palella/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Sunlit%20Bethlehem%20Lacrosse%20Portrait-3.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Nina Palella/2023 Varsity - Profile Pic.jpeg"
+
+          # Phang, Kirsten
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20phang.png/:/rs=w:370,cg:true,m" "$BASE/Kirsten Phang/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0792.jpeg/:/cr=t:0%25,l:28.6%25,w:42.89%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Kirsten Phang/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Portrait%20in%20the%20Sun.jpeg/:/cr=t:0.01%25,l:0%25,w:100%25,h:99.97%25/rs=w:740,h:987,cg:true" "$BASE/Kirsten Phang/2023 Varsity - Profile Pic.jpeg"
+
+          # Piccinini, Violet
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20piccin.png/:/rs=w:370,cg:true,m" "$BASE/Violet Piccinini/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Smiling%20Bethlehem%20Lacrosse%20Player.jpeg/:/cr=t:0%25,l:0.05%25,w:99.91%25,h:100%25/rs=w:554,h:739,cg:true" "$BASE/Violet Piccinini/2023 Varsity - Profile Pic.jpeg"
+
+          # Tietjen, Kait
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20teitj.png/:/rs=w:370,cg:true,m" "$BASE/Kait Tietjen/2022 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/8D82AE4D-AC46-4C88-A8E5-BD65FEF4E227.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Kait Tietjen/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0802.jpeg/:/cr=t:0%25,l:27.3%25,w:43.77%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Kait Tietjen/2024 Varsity - Profile Pic.jpeg"
+
+          # Ward, Maddy
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20ward.jpg/:/rs=w:370,cg:true,m" "$BASE/Maddy Ward/2022 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0799.jpeg/:/cr=t:0%25,l:40.47%25,w:44.28%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Maddy Ward/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Athlete%20in%20Front%20of%20Goal.jpeg/:/cr=t:0.03%25,l:0%25,w:100%25,h:99.95%25/rs=w:740,h:987,cg:true" "$BASE/Maddy Ward/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/maddy.jpg/:/cr=t:18.93%25,l:19.88%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Maddy Ward/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/wards.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1968,h:1406" "$BASE/Maddy Ward/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9615.jpg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:546,h:728,cg:true" "$BASE/Maddy Ward/2025 Varsity - Image 2.jpg"
+
+          # Weinert, Julia
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22%20wiener.png/:/rs=w:370,cg:true,m" "$BASE/Julia Weinert/2022 Varsity - Profile Pic.png"
+
+          # Hartson, Sophia
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/22C.jpg/:/rs=w:2046,h:1366" "$BASE/Sophia Hartson/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-c8d5f20.jpeg/:/rs=w:733,cg:true,m" "$BASE/Sophia Hartson/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0510-a8f7029.JPG/:/cr=t:6.53%25,l:26.95%25,w:33.79%25,h:67.57%25/rs=w:740,h:987,cg:true,m" "$BASE/Sophia Hartson/2023 Mod Black - Image 3.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0841.jpeg/:/cr=t:0%25,l:28.52%25,w:42.97%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Sophia Hartson/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Sophia%204-29.jpg/:/cr=t:0%25,l:26.75%25,w:51.04%25,h:100%25/rs=w:2560,h:3413" "$BASE/Sophia Hartson/2026 Varsity - Profile Pic.jpg"
+          cp "$BASE/Sophia Hartson/2026 Varsity - Profile Pic.jpg" "$BASE/Sophia Hartson/2027 Varsity - Profile Pic.jpg"
+
+          # Nieves, Liliana
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/23-09c2fd3.jpg/:/cr=t:12.45%25,l:24.92%25,w:18.14%25,h:60.24%25/rs=w:2320,h:3093" "$BASE/Liliana Nieves/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/23.png/:/cr=t:0%25,l:2.47%25,w:95.06%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Liliana Nieves/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV23-3bd764f.JPG/:/cr=t:0%25,l:25%25,w:50.01%25,h:100%25/rs=w:2560,h:3413" "$BASE/Liliana Nieves/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Liliana Nieves/2026 JV - Profile Pic.jpg" "$BASE/Liliana Nieves/2027 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/nievee.png/:/cr=t:0%25,l:18.11%25,w:39.97%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Liliana Nieves/2024 JV - Profile Pic.png"
+
+          # Bickersmith, Mira
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/24-a4e2eb5.JPG/:/cr=t:0%25,l:20%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Mira Bickersmith/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/MIRA-1f505ff.jpeg/:/cr=t:0%25,l:30.36%25,w:39.29%25,h:100%25/rs=w:2560,h:3413" "$BASE/Mira Bickersmith/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Mira Bickersmith/2026 Mod - Profile Pic.jpeg" "$BASE/Mira Bickersmith/2027 JV - Profile Pic.jpeg"
+
+          # Herne, Makenna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/24.jpg/:/rs=w:2046,h:1364" "$BASE/Makenna Herne/2025 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0910.jpeg" "$BASE/Makenna Herne/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV8-2c09ca5.JPG/:/cr=t:0%25,l:8.65%25,w:61.41%25,h:100%25/rs=w:2560,h:3413" "$BASE/Makenna Herne/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Makenna Herne/2026 JV - Profile Pic.jpg" "$BASE/Makenna Herne/2027 JV - Profile Pic.jpg"
+
+          # Duffy, Brielle
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/25.JPG/:/rs=w:2046,h:1364" "$BASE/Brielle Duffy/2025 Mod Black - Profile Pic.jpg"
+
+          # Applebee, Claire
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/25.png/:/cr=t:0%25,l:0%25,w:100%25,h:98.24%25/rs=w:529,h:705,cg:true" "$BASE/Claire Applebee/2023 Mod Orange - Profile Pic.png"
+
+          # Graham, Sidney
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/3.png/:/cr=t:5.84%25,l:0%25,w:100%25,h:88.33%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Sidney Graham/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/graham%202024.png/:/cr=t:0%25,l:28.59%25,w:42.83%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Sidney Graham/2024 Mod Black - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/PW1A6844-b59dcff.jpeg/:/rs=w:2046,h:1364" "$BASE/Sidney Graham/2025 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Sydney%204-29.jpg/:/cr=t:0%25,l:24.58%25,w:50.83%25,h:100%25/rs=w:2560,h:3413" "$BASE/Sidney Graham/2026 Varsity - Profile Pic.jpg"
+          cp "$BASE/Sidney Graham/2026 Varsity - Profile Pic.jpg" "$BASE/Sidney Graham/2027 Varsity - Profile Pic.jpg"
+
+          # Bedrosian, Leah
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/4-5ad8fec.JPG/:/rs=w:2320,h:1547" "$BASE/Leah Bedrosian/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV4-71d0a7d.JPG/:/cr=t:0%25,l:20.47%25,w:59.06%25,h:100%25/rs=w:2560,h:3413" "$BASE/Leah Bedrosian/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Leah Bedrosian/2026 JV - Profile Pic.jpg" "$BASE/Leah Bedrosian/2027 JV - Profile Pic.jpg"
+
+          # Lee, Rowan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/4.JPG/:/rs=w:2046,h:1364" "$BASE/Rowan Lee/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/jv1%204-29-e30aff9.JPG/:/cr=t:0%25,l:22.21%25,w:49.42%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Rowan Lee/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Rowan Lee/2026 JV - Profile Pic.jpg" "$BASE/Rowan Lee/2027 JV - Profile Pic.jpg"
+
+          # Givner, Fiona
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/4a.JPG/:/rs=w:2046,h:1364" "$BASE/Fiona Givner/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV3-1874cd9.JPG/:/cr=t:0%25,l:21.68%25,w:56.63%25,h:100%25/rs=w:2560,h:3413" "$BASE/Fiona Givner/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Fiona Givner/2026 JV - Profile Pic.jpg" "$BASE/Fiona Givner/2027 JV - Profile Pic.jpg"
+
+          # Hopper, Natalie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/4kinn.png/:/cr=t:0%25,l:4.05%25,w:91.9%25,h:100%25/rs=w:630,h:840,cg:true" "$BASE/Natalie Hopper/2023 Mod Orange - Profile Pic.png"
+
+          # VanWormer, Tess
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/5.png/:/cr=t:0%25,l:4.65%25,w:90.7%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Tess VanWormer/2022 Mod Orange - Profile Pic.png"
+          cp "$BASE/Tess VanWormer/2022 Mod Orange - Profile Pic.png" "$BASE/Tess VanWormer/2023 Mod Orange - Profile Pic.png"
+
+          # Babin, Bria
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/5%20copy.JPG/:/rs=w:2046,h:1364" "$BASE/Bria Babin/2025 Mod Black - Profile Pic.jpg"
+
+          # Riegel, Mackenzie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/505395957_10107635882307602_921376786183237269.jpg/:/cr=t:0.63%25,l:0%25,w:100%25,h:72.04%25/rs=w:518,h:518,cg:true" "$BASE/Mackenzie Riegel/2026 Mod Coach - Profile Pic.jpg"
+          cp "$BASE/Mackenzie Riegel/2026 Mod Coach - Profile Pic.jpg" "$BASE/Mackenzie Riegel/2027 Mod Coach - Profile Pic.jpg"
+
+          # Kopplin, Ellie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/5F0CE6B1-089E-4AC8-BE6A-821FB42A070B.jpeg/:/cr=t:0.01%25,l:0%25,w:100%25,h:99.97%25/rs=w:740,h:987,cg:true" "$BASE/Ellie Kopplin/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0783.jpeg/:/cr=t:0%25,l:24.59%25,w:42.45%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Ellie Kopplin/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20KOPPLIN.jpeg/:/rs=w:537,cg:true,m" "$BASE/Ellie Kopplin/2022 JV - Profile Pic.jpeg"
+
+          # McCarthy, June
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/6.png/:/cr=t:2.86%25,l:0%25,w:100%25,h:94.28%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/June McCarthy/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0843.jpeg/:/cr=t:0%25,l:39.38%25,w:42.6%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/June McCarthy/2024 JV - Profile Pic.jpeg"
+
+          # Witko, Avery
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/7-04166e0.JPG/:/rs=w:2046,h:1364" "$BASE/Avery Witko/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0923.jpeg/:/cr=t:0%25,l:17.97%25,w:42.27%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Avery Witko/2024 Mod Orange - Profile Pic.jpeg"
+
+          # Regan, Isabella
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/7-6a6733e.JPG/:/rs=w:2046,h:1364" "$BASE/Isabella Regan/2025 Mod Orange - Profile Pic.jpg"
+
+          # Kearney, Elizabeth
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/7.png/:/cr=t:3.46%25,l:0%25,w:100%25,h:93.09%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Elizabeth Kearney/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0876.jpeg/:/cr=t:0%25,l:28.59%25,w:42.82%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Elizabeth Kearney/2024 Mod Black - Profile Pic.jpeg"
+
+          # Molitor, Shea
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/8.JPG/:/rs=w:2046,h:1364" "$BASE/Shea Molitor/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0906.jpeg/:/cr=t:0%25,l:44.21%25,w:42.71%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Shea Molitor/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV22-0d1e69a.JPG/:/cr=t:0%25,l:26.01%25,w:50.01%25,h:100%25/rs=w:2560,h:3413" "$BASE/Shea Molitor/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Shea Molitor/2026 JV - Profile Pic.jpg" "$BASE/Shea Molitor/2027 JV - Profile Pic.jpg"
+
+          # Slade, Addy
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/9.JPG/:/rs=w:2046,h:1364" "$BASE/Addy Slade/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV19-d8e9bd3.JPG/:/cr=t:0%25,l:22.48%25,w:47.72%25,h:100%25/rs=w:2560,h:3413" "$BASE/Addy Slade/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Addy Slade/2026 JV - Profile Pic.jpg" "$BASE/Addy Slade/2027 JV - Profile Pic.jpg"
+
+          # Billotto, Caelan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/9.png/:/cr=t:0.94%25,l:0%25,w:100%25,h:98.12%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Caelan Billotto/2023 Mod Orange - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Calean%204-29.jpg/:/cr=t:0%25,l:25.48%25,w:49.04%25,h:100%25/rs=w:2560,h:3413" "$BASE/Caelan Billotto/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0881.jpeg/:/cr=t:0%25,l:7.28%25,w:42.82%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Caelan Billotto/2024 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3476.jpeg/:/rs=w:1023,h:651" "$BASE/Caelan Billotto/2025 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/8.jpg/:/rs=w:546,cg:true,m" "$BASE/Caelan Billotto/2027 Varsity - Profile Pic.jpg"
+
+          # Brennan, Alisha
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ALISHA.png/:/rs=w:370,cg:true,m" "$BASE/Alisha Brennan/2022 Mod Black - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-864013d.jpeg/:/rs=w:556,cg:true,m" "$BASE/Alisha Brennan/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0420.JPG/:/cr=t:0%25,l:25%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Alisha Brennan/2023 Mod Black - Image 2.jpg"
+
+          # Bolduc, Allie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/alli%20b.jpeg/:/rs=w:701,cg:true,m" "$BASE/Allie Bolduc/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/tess.jpeg/:/cr=t:0%25,l:0%25,w:64.72%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Allie Bolduc/2023 JV - Profile Pic.jpeg"
+
+          # Logsdon, Alyssa
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/alyssa%20.jpeg/:/cr=t:14.79%25,l:35.83%25,w:44.61%25,h:70.42%25/rs=w:740,h:987,cg:true,m" "$BASE/Alyssa Logsdon/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Alyssa Logsdon/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Alyssa Logsdon/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0852.jpeg/:/cr=t:0%25,l:8.08%25,w:61.05%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Alyssa Logsdon/2024 JV - Profile Pic.jpeg"
+
+          # Chrapowitzky, Anna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/anna.jpeg/:/rs=w:590,cg:true,m" "$BASE/Anna Chrapowitzky/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-4ca5361.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg:true" "$BASE/Anna Chrapowitzky/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0789.jpeg/:/rs=w:740,cg:true,m" "$BASE/Anna Chrapowitzky/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_6989-8548b2e.JPG/:/cr=t:27.5%25,l:33.24%25,w:31.26%25,h:62.5%25/rs=w:740,h:987,cg:true,m" "$BASE/Anna Chrapowitzky/2024 Varsity - Image 2.jpg"
+
+          # Shanholtz, Ari
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ARI.jpeg/:/cr=t:0%25,l:30.69%25,w:38.14%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ari Shanholtz/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Ari Shanholtz/2026 Mod - Profile Pic.jpeg" "$BASE/Ari Shanholtz/2027 Mod - Profile Pic.jpeg"
+
+          # Bonneau, Ashtyn
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ashtynn2.JPG/:/cr=t:0%25,l:23.9%25,w:46.76%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ashtyn Bonneau/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Ashtyn Bonneau/2026 Mod - Profile Pic.jpg" "$BASE/Ashtyn Bonneau/2027 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0017.JPG/:/rs=w:2046,h:1364" "$BASE/Ashtyn Bonneau/2025 Mod Orange - Profile Pic.jpg"
+
+          # Austin, Ava
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ava.jpeg/:/cr=t:5.58%25,l:0%25,w:100%25,h:88.84%25/rs=w:575,h:767,cg:true" "$BASE/Ava Austin/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/AVA.jpg/:/cr=t:15.37%25,l:24.15%25,w:52.63%25,h:50.11%25/rs=w:1160,h:1547" "$BASE/Ava Austin/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ava%204-29.jpeg/:/cr=t:0%25,l:22.71%25,w:54.58%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ava Austin/2026 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-e7fe3bc.jpeg/:/rs=w:740,cg:true,m" "$BASE/Ava Austin/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0836.jpeg/:/cr=t:0%25,l:22.55%25,w:43.04%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Ava Austin/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/AVA-e4d680a.jpg/:/rs=w:740,cg:true,m" "$BASE/Ava Austin/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9854.jpg/:/cr=t:13.24%25,l:22.43%25,w:55.15%25,h:73.53%25/rs=w:740,h:987,cg:true,m" "$BASE/Ava Austin/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_6895-da45b38.JPG/:/cr=t:27%25,l:33.17%25,w:35.22%25,h:70.42%25/rs=w:740,h:987,cg:true,m" "$BASE/Ava Austin/2027 Varsity - Image 2.jpg"
+
+          # Barra, Lily
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Barra.jpg/:/cr=t:12.28%25,l:18.75%25,w:62.5%25,h:59.51%25/rs=w:1160,h:1547" "$BASE/Lily Barra/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9816.jpg/:/cr=t:0%25,l:1.83%25,w:75%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lily Barra/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/barra%20save.jpeg/:/cr=t:0%25,l:62.84%25,w:37.16%25,h:80.65%25/rs=w:740,h:987,cg:true,m" "$BASE/Lily Barra/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0787.jpeg/:/cr=t:0%25,l:25.58%25,w:42.53%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lily Barra/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20BARRA.jpeg/:/rs=w:577,cg:true,m" "$BASE/Lily Barra/2022 JV - Profile Pic.jpeg"
+
+          # Bender, McKenna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Bender.jpg/:/rs=w:2046,h:1364" "$BASE/McKenna Bender/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/MCKENNA.JPG/:/cr=t:0%25,l:23.57%25,w:48.66%25,h:100%25/rs=w:2560,h:3413" "$BASE/McKenna Bender/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/McKenna Bender/2026 Mod - Profile Pic.jpg" "$BASE/McKenna Bender/2027 JV - Profile Pic.jpg"
+
+          # Brown, Addie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/blob-6832d7c.png/:/cr=t:0%25,l:15.49%25,w:38.81%25,h:100%25/rs=w:1160,h:1547" "$BASE/Addie Brown/2025 JV - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0909.jpeg/:/cr=t:0%25,l:14.34%25,w:42.34%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Addie Brown/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV17-8705828.JPG/:/cr=t:0%25,l:28.06%25,w:40.63%25,h:100%25/rs=w:2560,h:3413" "$BASE/Addie Brown/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Addie Brown/2026 JV - Profile Pic.jpg" "$BASE/Addie Brown/2027 JV - Profile Pic.jpg"
+
+          # Biette, Devin
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/blob-b5e98ab.png/:/cr=t:0%25,l:17.66%25,w:50.01%25,h:100%25/rs=w:2560,h:3413" "$BASE/Devin Biette/2026 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/DEVIN-6ecada0.jpg/:/rs=w:740,cg:true,m" "$BASE/Devin Biette/2027 Varsity - Profile Pic.jpg"
+
+          # Fabian, Brianna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Bri%204-29.jpg/:/cr=t:0%25,l:22.99%25,w:54.02%25,h:100%25/rs=w:2560,h:3413" "$BASE/Brianna Fabian/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_8590.jpg/:/cr=t:2.83%25,l:14.62%25,w:70.75%25,h:94.34%25/rs=w:740,h:987,cg:true,m" "$BASE/Brianna Fabian/2026 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/brianna.jpg/:/cr=t:24.99%25,l:25.86%25,w:54.35%25,h:48.29%25/rs=w:1160,h:1547" "$BASE/Brianna Fabian/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0779.jpeg/:/cr=t:0%25,l:9.87%25,w:46.92%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Brianna Fabian/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Portrait%20in%20Front%20of%20Goal.jpeg/:/cr=t:0%25,l:0.03%25,w:99.94%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Brianna Fabian/2023 Varsity - Profile Pic.jpeg"
+
+          # Billotto, Bridget
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/BRIDGET.JPG/:/cr=t:0%25,l:26.34%25,w:47.31%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Bridget Billotto/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Bridget Billotto/2026 Mod - Profile Pic.jpg" "$BASE/Bridget Billotto/2027 Mod - Profile Pic.jpg"
+
+          # Brodeur, Lauren
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Brod4-29.jpg/:/cr=t:0%25,l:25.71%25,w:48.57%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Lauren Brodeur/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-f0a51e2.jpeg/:/rs=w:740,cg:true,m" "$BASE/Lauren Brodeur/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0832.jpeg/:/cr=t:0%25,l:38.6%25,w:42.71%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lauren Brodeur/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lauren%20brod.jpg/:/cr=t:8.99%25,l:19.73%25,w:58.14%25,h:55.35%25/rs=w:1160,h:1547" "$BASE/Lauren Brodeur/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/laurne%20b.jpeg/:/cr=t:8.24%25,l:0%25,w:100%25,h:83.52%25/rs=w:654,h:872,cg:true" "$BASE/Lauren Brodeur/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/LAUREN-832e258.jpg/:/rs=w:740,cg:true,m" "$BASE/Lauren Brodeur/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9817.JPG/:/cr=t:0%25,l:45%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lauren Brodeur/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_7046-f57fc1f.JPG/:/cr=t:24.66%25,l:31.69%25,w:25.52%25,h:51.02%25/rs=w:740,h:987,cg:true,m" "$BASE/Lauren Brodeur/2027 Varsity - Image 2.jpg"
+
+          # Russell, Ben
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ChatGPT%20Image%20Jun%2030%2C%202026%20at%2012_46_49%20PM.png/:/cr=t:0%25,l:0%25,w:93.72%25,h:100%25/rs=w:984,h:1312" "$BASE/Ben Russell/2026 Varsity Asst. Coach - Profile Pic.png"
+          cp "$BASE/Ben Russell/2026 Varsity Asst. Coach - Profile Pic.png" "$BASE/Ben Russell/2027 Varsity Asst. Coach - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/russell%2C%20ben.jpeg/:/rs=w:370,cg:true,m" "$BASE/Ben Russell/2027 Varsity Asst. Coach - Image 1.jpeg"
+
+          # Megahey, Clare
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/clare2-0e0e11d.jpg/:/cr=t:12.78%25,l:23.59%25,w:64.94%25,h:61.82%25/rs=w:1160,h:1547" "$BASE/Clare Megahey/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_5939.jpg/:/cr=t:20.68%25,l:28.07%25,w:36.14%25,h:60.24%25/rs=w:740,h:987,cg:true,m" "$BASE/Clare Megahey/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/490968219_1149569783850838_1211574661283387317.jpg/:/cr=t:0%25,l:12.09%25,w:50.02%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Clare Megahey/2025 Varsity - Image 2.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0790.jpeg/:/cr=t:0%25,l:3.54%25,w:41.95%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Clare Megahey/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20MEGAHEY.jpeg/:/rs=w:464,cg:true,m" "$BASE/Clare Megahey/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Portrait%20at%20the%20Goal.jpeg/:/cr=t:0%25,l:0.01%25,w:99.98%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Clare Megahey/2023 Varsity - Profile Pic.jpeg"
+
+          # Creamer, Lucia
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/creamer.jpeg/:/cr=t:3.8%25,l:0%25,w:100%25,h:92.41%25/rs=w:438,h:584,cg:true" "$BASE/Lucia Creamer/2021 Mod - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20CREAMER.jpeg/:/rs=w:462,cg:true,m" "$BASE/Lucia Creamer/2022 JV - Profile Pic.jpeg"
+
+          # Donovan, Katie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DONOVAN.png/:/rs=w:380,cg:true,m" "$BASE/Katie Donovan/2022 Mod Black - Profile Pic.png"
+
+          # Dwyer, Anna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DWYER.jpeg/:/cr=t:0%25,l:26.29%25,w:45.15%25,h:100%25/rs=w:2560,h:3413" "$BASE/Anna Dwyer/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Anna Dwyer/2026 Mod - Profile Pic.jpeg" "$BASE/Anna Dwyer/2027 Mod - Profile Pic.jpeg"
+
+          # Johnson, Elyssa
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/elyssa.jpeg/:/cr=t:0%25,l:22.06%25,w:60.03%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Elyssa Johnson/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20JOHNSON.jpeg/:/rs=w:534,cg:true,m" "$BASE/Elyssa Johnson/2022 JV - Profile Pic.jpeg"
+
+          # Riegel, Emily
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/em%20reigel3jpeg.jpeg/:/cr=t:23.86%25,l:46.2%25,w:38.02%25,h:52.63%25/rs=w:1170,h:1560,cg:true,m" "$BASE/Emily Riegel/2001 Varsity - Profile Pic.jpeg"
+
+          # Barton, Emma
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/EMMA.jpeg/:/cr=t:0%25,l:27.11%25,w:42.04%25,h:100%25/rs=w:2560,h:3413" "$BASE/Emma Barton/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Emma Barton/2026 Mod - Profile Pic.jpeg" "$BASE/Emma Barton/2027 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0053.JPG/:/rs=w:2046,h:1364" "$BASE/Emma Barton/2025 Mod Orange - Profile Pic.jpg"
+
+          # Evans, Grace
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/evans%2023.png/:/rs=w:740,h:987,cg:true,m/cr=w:740,h:987" "$BASE/Grace Evans/2023 JV - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20EVANS.jpeg/:/rs=w:459,cg:true,m" "$BASE/Grace Evans/2022 JV - Profile Pic.jpeg"
+
+          # Farmer, Katherine
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/farmer%2C%20katherine.jpeg/:/rs=w:984,h:666" "$BASE/Katherine Farmer/2025 Mod Orange - Profile Pic.jpeg"
+
+          # Pesca, Gabby
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/gabby.jpg/:/cr=t:18.93%25,l:19.88%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Gabby Pesca/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/gabs%204-29.jpg/:/cr=t:0%25,l:21.1%25,w:57.8%25,h:100%25/rs=w:2560,h:3413" "$BASE/Gabby Pesca/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-56e4555.jpeg/:/rs=w:740,cg:true,m" "$BASE/Gabby Pesca/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Gabby Pesca/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Gabby Pesca/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0786.jpeg/:/cr=t:0%25,l:43.18%25,w:42.67%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Gabby Pesca/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/GABBY-7334188.jpg/:/rs=w:740,cg:true,m" "$BASE/Gabby Pesca/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9815.JPG/:/cr=t:0%25,l:25%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Gabby Pesca/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0636-dba5674.JPG/:/cr=t:16.22%25,l:28.21%25,w:33.79%25,h:67.57%25/rs=w:740,h:987,cg:true,m" "$BASE/Gabby Pesca/2027 Varsity - Image 2.jpg"
+
+          # Perri, Gillian
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/gillian.JPG/:/cr=t:0%25,l:28.38%25,w:43.24%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Gillian Perri/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Gillian Perri/2026 Mod - Profile Pic.jpg" "$BASE/Gillian Perri/2027 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0088.JPG/:/cr=t:0%25,l:15.44%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Gillian Perri/2027 JV - Image 1.jpg"
+
+          # Cerza, Greta
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/greta-09afa99.jpeg/:/cr=t:9.29%25,l:0%25,w:100%25,h:81.41%25/rs=w:508,h:677,cg:true" "$BASE/Greta Cerza/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/greta.jpg/:/cr=t:12.43%25,l:25.5%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Greta Cerza/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_9412.JPG/:/cr=t:0%25,l:34.77%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Greta Cerza/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0839.jpeg/:/cr=t:0%25,l:28.7%25,w:42.6%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Greta Cerza/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/John%20Buff%20-%2099E3390F-DF05-4917-AF35-BF78998EC.jpeg/:/cr=t:0%25,l:0%25,w:61.43%25,h:100%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Greta Cerza/2023 JV - Profile Pic.jpeg"
+
+          # Bushart, Hailey
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/hailey.jpg/:/cr=t:19.07%25,l:16.5%25,w:56.18%25,h:49.92%25/rs=w:1160,h:1547" "$BASE/Hailey Bushart/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/hails%204-29.jpg/:/cr=t:0%25,l:20.21%25,w:59.59%25,h:100%25/rs=w:2560,h:3413" "$BASE/Hailey Bushart/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-8f0fb61.jpeg/:/rs=w:635,cg:true,m" "$BASE/Hailey Bushart/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Hailey Bushart/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Hailey Bushart/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0212.JPG/:/cr=t:0%25,l:28.67%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Hailey Bushart/2023 Mod Black - Image 2.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0797.jpeg/:/rs=w:740,cg:true,m" "$BASE/Hailey Bushart/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/blob-1359906.png/:/cr=t:0%25,l:2.29%25,w:93.75%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Hailey Bushart/2027 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Judy%20K%20-%202E6CF366-FD70-44C6-9946-9A33AF3C3F61.jpeg/:/cr=t:0%25,l:12.71%25,w:66.85%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Hailey Bushart/2027 Varsity - Image 1.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/hails%20and%20lucy.jpg/:/rs=w:1968,h:1312" "$BASE/Hailey Bushart/2027 Varsity - Image 2.jpg"
+
+          # Kibrick, Hayley
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/hayley.jpeg/:/cr=t:0%25,l:13.44%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Hayley Kibrick/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0825.jpeg/:/cr=t:0%25,l:31.3%25,w:42.6%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Hayley Kibrick/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20KIBRICK.jpeg/:/rs=w:386,cg:true,m" "$BASE/Hayley Kibrick/2022 JV - Profile Pic.jpeg"
+
+          # Higgs, Josephine
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/higgs.jpeg/:/cr=t:0%25,l:20.32%25,w:54.87%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Josephine Higgs/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20HIGGS.jpeg/:/rs=w:580,cg:true,m" "$BASE/Josephine Higgs/2022 JV - Profile Pic.jpeg"
+
+          # Kinn, Jordan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/hopper.png/:/cr=t:0%25,l:0.58%25,w:98.83%25,h:100%25/rs=w:557,h:743,cg:true" "$BASE/Jordan Kinn/2023 Mod Orange - Profile Pic.png"
+
+          # Thorpe, Hadley
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0044.JPG/:/rs=w:2046,h:1364" "$BASE/Hadley Thorpe/2025 Mod Orange - Profile Pic.jpg"
+
+          # Sugar, Matilda
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0068.JPG/:/rs=w:2046,h:1364" "$BASE/Matilda Sugar/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/SUGAR.JPG/:/cr=t:0%25,l:25.41%25,w:45.38%25,h:100%25/rs=w:2560,h:3413" "$BASE/Matilda Sugar/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Matilda Sugar/2026 Mod - Profile Pic.jpg" "$BASE/Matilda Sugar/2027 JV - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0068.JPG/:/cr=t:0%25,l:25%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Matilda Sugar/2027 JV - Image 1.jpg"
+
+          # Pauze, Lucy
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0088.JPG/:/rs=w:2046,h:1364" "$BASE/Lucy Pauze/2021 Mod - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20PAUZE.jpeg/:/rs=w:462,cg:true,m" "$BASE/Lucy Pauze/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lucy.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg:true" "$BASE/Lucy Pauze/2023 JV - Profile Pic.jpeg"
+
+          # Hruby, Charlotte
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0125.JPG/:/rs=w:2046,h:1364" "$BASE/Charlotte Hruby/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV15-ab7963c.JPG/:/cr=t:0%25,l:26.87%25,w:46.26%25,h:100%25/rs=w:2560,h:3413" "$BASE/Charlotte Hruby/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Charlotte Hruby/2026 JV - Profile Pic.jpg" "$BASE/Charlotte Hruby/2027 JV - Profile Pic.jpg"
+
+          # Hubalek, Natalie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0191.JPG/:/rs=w:2046,h:1364" "$BASE/Natalie Hubalek/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV10-1e3c395.JPG/:/cr=t:0%25,l:19.53%25,w:60.94%25,h:100%25/rs=w:2560,h:3413" "$BASE/Natalie Hubalek/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Natalie Hubalek/2026 JV - Profile Pic.jpg" "$BASE/Natalie Hubalek/2027 JV - Profile Pic.jpg"
+
+          # McCabe, Megan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0239%20mccabe.png/:/rs=w:3070,m" "$BASE/Megan McCabe/2026 Mod Coach - Profile Pic.png"
+          cp "$BASE/Megan McCabe/2026 Mod Coach - Profile Pic.png" "$BASE/Megan McCabe/2027 Mod Coach - Profile Pic.png"
+
+          # McNamara, Tess
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-1c8f0ce.jpeg/:/rs=w:740,cg:true,m" "$BASE/Tess McNamara/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3480-92c93a4.jpeg/:/rs=w:1023,h:645" "$BASE/Tess McNamara/2025 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Tess.png/:/cr=t:0%25,l:36.56%25,w:37.57%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Tess McNamara/2024 JV - Profile Pic.png"
+
+          # Shersky, Laynie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-6640a53.jpeg/:/rs=w:423,cg:true,m" "$BASE/Laynie Shersky/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0081-0a1ee37.JPG/:/cr=t:9.68%25,l:10.72%25,w:40.33%25,h:80.65%25/rs=w:740,h:987,cg:true,m" "$BASE/Laynie Shersky/2023 Mod Black - Image 3.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0844.jpeg/:/cr=t:27.9%25,l:38.2%25,w:23.19%25,h:54.35%25/rs=w:740,h:987,cg:true,m" "$BASE/Laynie Shersky/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Laynie.jpg/:/cr=t:11.62%25,l:18.35%25,w:58.14%25,h:55.35%25/rs=w:1160,h:1547" "$BASE/Laynie Shersky/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Laynie%204-29.jpg/:/cr=t:0%25,l:28.1%25,w:51.06%25,h:100%25/rs=w:2560,h:3413" "$BASE/Laynie Shersky/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/Bethlehem%20G%20Soccer%20-%2026.jpg/:/rs=w:740,cg:true,m" "$BASE/Laynie Shersky/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_1819.jpg/:/cr=t:0%25,l:20%25,w:60%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Laynie Shersky/2027 Varsity - Image 2.jpg"
+
+          # Ward, Lily
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-7ac46f1.jpeg/:/rs=w:666,cg:true,m" "$BASE/Lily Ward/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0784.jpeg/:/cr=t:0%25,l:20.59%25,w:45.12%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lily Ward/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lil%204-29.jpg/:/cr=t:0%25,l:24.16%25,w:51.68%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lily Ward/2026 Varsity - Profile Pic.jpg"
+          cp "$BASE/Lily Ward/2026 Varsity - Profile Pic.jpg" "$BASE/Lily Ward/2027 Varsity - Profile Pic.jpg"
+          cp "$BASE/Maddy Ward/2025 Varsity - Image 1.jpg" "$BASE/Lily Ward/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/494535112_1162689592538857_7695231416481205573.jpg/:/cr=t:3.06%25,l:0%25,w:100%25,h:93.88%25/rs=w:546,h:728,cg:true" "$BASE/Lily Ward/2027 Varsity - Image 2.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0735-0daac5f.JPG/:/cr=t:0%25,l:6.1%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lily Ward/2027 Varsity - Image 3.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lils.jpg/:/cr=t:0%25,l:3.43%25,w:93.15%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lily Ward/2022 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lily%20ward.jpg/:/cr=t:17.94%25,l:22.58%25,w:54.35%25,h:51.74%25/rs=w:1160,h:1547" "$BASE/Lily Ward/2025 Varsity - Profile Pic.jpg"
+
+          # Black, Maggie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-b07d72c.jpeg/:/rs=w:466,cg:true,m" "$BASE/Maggie Black/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Maggie Black/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Maggie Black/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0850.jpeg/:/cr=t:17.53%25,l:32.94%25,w:34.12%25,h:64.94%25/rs=w:740,h:987,cg:true,m" "$BASE/Maggie Black/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/mag%204-29.jpg/:/cr=t:0%25,l:25.9%25,w:56.78%25,h:100%25/rs=w:2560,h:3413" "$BASE/Maggie Black/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Maggie.jpg/:/cr=t:14.91%25,l:13.19%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Maggie Black/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/mags%20volleyball.png/:/cr=t:6.61%25,l:0%25,w:100%25,h:91.56%25/rs=w:740,h:987,cg:true" "$BASE/Maggie Black/2027 Varsity - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_2270.jpg/:/cr=t:0%25,l:20%25,w:60%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Maggie Black/2027 Varsity - Image 1.jpg"
+
+          # McCarthy, Ella
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-e5f8053.jpeg/:/rs=w:563,cg:true,m" "$BASE/Ella McCarthy/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Ella McCarthy/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Ella McCarthy/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0195.JPG/:/cr=t:14.79%25,l:30.51%25,w:35.22%25,h:70.42%25/rs=w:740,h:987,cg:true,m" "$BASE/Ella McCarthy/2023 Mod Black - Image 2.jpg"
+
+          # Brown, Reagan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-f34db7d.jpeg/:/rs=w:740,cg:true,m" "$BASE/Reagan Brown/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Reagan Brown/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Reagan Brown/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0267-d9b1d47.JPG/:/cr=t:9.18%25,l:35.36%25,w:25.52%25,h:51.02%25/rs=w:740,h:987,cg:true,m" "$BASE/Reagan Brown/2024 JV - Profile Pic.jpg"
+          cp "$BASE/Reagan Brown/2024 JV - Profile Pic.jpg" "$BASE/Reagan Brown/2024 JV - Image 2.jpg"
+
+          # Momrow, Schuyler
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-f51693b.jpeg/:/rs=w:740,cg:true,m" "$BASE/Schuyler Momrow/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0851.jpeg/:/cr=t:0.01%25,l:13.93%25,w:43.04%25,h:99.99%25/rs=w:740,h:987,cg:true,m" "$BASE/Schuyler Momrow/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/sky.jpeg/:/cr=t:12.23%25,l:0%25,w:100%25,h:75.54%25/rs=w:630,h:840,cg:true" "$BASE/Schuyler Momrow/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/sky%204-29.jpg/:/cr=t:0%25,l:22.94%25,w:54.11%25,h:100%25/rs=w:2560,h:3413" "$BASE/Schuyler Momrow/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/skye.jpg/:/cr=t:18.93%25,l:16.67%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Schuyler Momrow/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/SCHUYLER-4ae8137.jpg/:/rs=w:740,cg:true,m" "$BASE/Schuyler Momrow/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20McGrath%20Brodeur%20-%20DSC_0275.JPG/:/cr=t:12.99%25,l:29%25,w:32.47%25,h:64.94%25/rs=w:740,h:987,cg:true,m" "$BASE/Schuyler Momrow/2027 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0939.JPG/:/cr=t:33.39%25,l:36.37%25,w:30.13%25,h:60.24%25/rs=w:740,h:987,cg:true,m" "$BASE/Schuyler Momrow/2027 Varsity - Image 2.jpg"
+
+          # Petraccione, Nick
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703-ffd1e37.jpeg/:/rs=w:740,cg:true,m" "$BASE/Nick Petraccione/2023 Mod Coach - Profile Pic.jpeg"
+
+          # Maycrink, Mallory
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703%20(1).jpeg/:/rs=w:419,cg:true,m" "$BASE/Mallory Maycrink/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Mallory Maycrink/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Mallory Maycrink/2023 Mod Black - Profile Pic.jpeg"
+
+          # Buff, Lucy
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0703%20(2).jpeg/:/rs=w:468,cg:true,m" "$BASE/Lucy Buff/2023 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0827.jpeg/:/cr=t:0%25,l:32.36%25,w:43.08%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lucy Buff/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lucy.jpg/:/cr=t:17.85%25,l:18.75%25,w:62.5%25,h:59.51%25/rs=w:1160,h:1547" "$BASE/Lucy Buff/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/lucy.png/:/cr=t:5.6%25,l:0%25,w:100%25,h:88.8%25/rs=w:740,h:987,cg:true" "$BASE/Lucy Buff/2022 Mod Black - Profile Pic.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lucy%204-29.jpg/:/cr=t:0%25,l:29.12%25,w:53.09%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lucy Buff/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/fb7b8ed8-dc43-4fc0-b7c8-a9d335ca8459/Bethlehem%20G%20Soccer%20-%20102.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg:true" "$BASE/Lucy Buff/2027 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_1805.jpg/:/cr=t:5.66%25,l:26.75%25,w:56.6%25,h:94.34%25/rs=w:740,h:987,cg:true,m" "$BASE/Lucy Buff/2027 Varsity - Image 1.jpg"
+          cp "$BASE/Molly Megahey/2026 Varsity - Image 6.png" "$BASE/Lucy Buff/2027 Varsity - Image 2.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0689.jpg/:/cr=t:0%25,l:3.15%25,w:93.71%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lucy Buff/2027 Varsity - Image 3.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/06206FD6-6071-42D1-9C59-0EBFBE8E7ABC.jpg/:/rs=w:740,h:987,cg:true,m/cr=w:740,h:987" "$BASE/Lucy Buff/2027 Varsity - Image 4.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jean%20-%20DSC_0157.JPG/:/cr=t:0%25,l:15.22%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lucy Buff/2027 Varsity - Image 5.jpg"
+
+          # Sinuc, Lauren
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0782.jpeg/:/cr=t:0%25,l:27.97%25,w:42.53%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lauren Sinuc/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20SINUC.jpeg/:/rs=w:471,cg:true,m" "$BASE/Lauren Sinuc/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Lacrosse%20Portrait%20in%20Front%20of%20the%20Goal.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lauren Sinuc/2023 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/sinuc.jpg/:/cr=t:18.93%25,l:19.88%25,w:60.24%25,h:57.35%25/rs=w:1160,h:1547" "$BASE/Lauren Sinuc/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/sinuc%204-29.jpg/:/cr=t:0%25,l:24.46%25,w:54.99%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lauren Sinuc/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_2235.jpg/:/cr=t:0%25,l:20%25,w:60%25,h:100%25/rs=w:546,h:728,cg:true" "$BASE/Lauren Sinuc/2026 Varsity - Image 1.jpg"
+
+          # Ruth, Erika
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0788.jpeg/:/cr=t:0%25,l:31.35%25,w:43.81%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Erika Ruth/2024 Varsity - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20RUTH.jpeg/:/rs=w:587,cg:true,m" "$BASE/Erika Ruth/2022 JV - Profile Pic.jpeg"
+
+          # Mitchell, Makenna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0837.jpeg/:/cr=t:0%25,l:23.76%25,w:42.64%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Makenna Mitchell/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/mitchell23.png/:/rs=w:740,h:987,cg:true,m/cr=w:740,h:987" "$BASE/Makenna Mitchell/2022 Mod Orange - Profile Pic.png"
+          cp "$BASE/Makenna Mitchell/2022 Mod Orange - Profile Pic.png" "$BASE/Makenna Mitchell/2023 JV - Profile Pic.png"
+
+          # Longtin, Kiana
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0847.jpeg/:/cr=t:0%25,l:28.86%25,w:42.27%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Kiana Longtin/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/kiana-4d5bea8.jpeg/:/cr=t:0%25,l:6.57%25,w:86.85%25,h:100%25/rs=w:658,h:877,cg:true" "$BASE/Kiana Longtin/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/kiana.jpeg/:/cr=t:0%25,l:20.23%25,w:46.93%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Kiana Longtin/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/kiana.jpg/:/cr=t:18.45%25,l:25.58%25,w:58.14%25,h:55.35%25/rs=w:1160,h:1547" "$BASE/Kiana Longtin/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Kiana%204-29.jpg/:/cr=t:0%25,l:29.12%25,w:55.58%25,h:100%25/rs=w:2560,h:3413" "$BASE/Kiana Longtin/2026 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/DSC_9919.jpg/:/cr=t:19.37%25,l:14.94%25,w:46.88%25,h:62.5%25/rs=w:740,h:987,cg:true,m" "$BASE/Kiana Longtin/2026 Varsity - Image 1.jpg"
+
+          # McClain, Finleigh
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0858.jpeg/:/cr=t:0%25,l:50.47%25,w:42.6%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Finleigh McClain/2024 JV - Profile Pic.jpeg"
+
+          # Logsdon, Kinley
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0867.jpeg/:/cr=t:30.52%25,l:36.27%25,w:27.71%25,h:64.94%25/rs=w:740,h:987,cg:true,m" "$BASE/Kinley Logsdon/2024 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/logdson.png/:/cr=t:2.07%25,l:0%25,w:100%25,h:95.86%25/rs=w:370,h:493.3333333333333,cg:true" "$BASE/Kinley Logsdon/2023 Mod Orange - Profile Pic.png"
+
+          # Koller, Addy
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0877.jpeg/:/rs=w:740,cg:true,m" "$BASE/Addy Koller/2024 Mod Black - Profile Pic.jpeg"
+
+          # Brocious-Pliss, Lily
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0885.jpeg/:/rs=w:740,cg:true,m" "$BASE/Lily Brocious-Pliss/2024 Mod Black - Profile Pic.jpeg"
+
+          # Holstein, Penelope
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0900.jpeg/:/cr=t:0%25,l:18.04%25,w:43.19%25,h:99.99%25/rs=w:740,h:987,cg:true,m" "$BASE/Penelope Holstein/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/penelope.jpeg/:/cr=t:4.93%25,l:0%25,w:100%25,h:90.14%25/rs=w:624,h:832,cg:true" "$BASE/Penelope Holstein/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/penelope%202.jpeg/:/cr=t:0%25,l:26.42%25,w:56.07%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Penelope Holstein/2023 JV - Profile Pic.jpeg"
+
+          # Applebee, Paige
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0901.jpeg/:/cr=t:0%25,l:23.63%25,w:43.16%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Paige Applebee/2024 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/paige.jpeg/:/cr=t:0%25,l:6.73%25,w:56.75%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Paige Applebee/2022 Mod Orange - Profile Pic.jpeg"
+          cp "$BASE/Paige Applebee/2022 Mod Orange - Profile Pic.jpeg" "$BASE/Paige Applebee/2023 JV - Profile Pic.jpeg"
+
+          # Arnold, Scarlett
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0915.jpeg/:/cr=t:0%25,l:28.38%25,w:43.23%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Scarlett Arnold/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3477-ffe020b.jpeg/:/rs=w:1023,h:689" "$BASE/Scarlett Arnold/2025 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV2%204-29-c9ef1a1.JPG/:/cr=t:0%25,l:25.24%25,w:49.51%25,h:100%25/rs=w:2560,h:3413" "$BASE/Scarlett Arnold/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Scarlett Arnold/2026 JV - Profile Pic.jpg" "$BASE/Scarlett Arnold/2027 JV - Profile Pic.jpg"
+
+          # Slag, Lavanya
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0920-d594f96.jpeg/:/cr=t:0%25,l:21.02%25,w:42.2%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Lavanya Slag/2024 Mod Orange - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Jodie%20Orzechowski%20-%20IMG_7505.JPG/:/cr=t:11.26%25,l:33.76%25,w:32.47%25,h:64.93%25/rs=w:2320,h:3093" "$BASE/Lavanya Slag/2025 Mod Black - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV24-2566a4d.JPG/:/cr=t:0%25,l:16.04%25,w:62.23%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lavanya Slag/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Lavanya Slag/2026 JV - Profile Pic.jpg" "$BASE/Lavanya Slag/2027 JV - Profile Pic.jpg"
+
+          # Jones, Erin
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0935.jpeg/:/cr=t:0%25,l:23.41%25,w:44.16%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Erin Jones/2019 Mod Coach - Profile Pic.jpeg"
+          cp "$BASE/Erin Jones/2019 Mod Coach - Profile Pic.jpeg" "$BASE/Erin Jones/2022 Varsity Asst. Coach - Profile Pic.jpeg"
+          cp "$BASE/Erin Jones/2019 Mod Coach - Profile Pic.jpeg" "$BASE/Erin Jones/2023 Varsity Asst. Coach - Profile Pic.jpeg"
+          cp "$BASE/Erin Jones/2019 Mod Coach - Profile Pic.jpeg" "$BASE/Erin Jones/2024 Varsity Asst. Coach - Profile Pic.jpeg"
+          cp "$BASE/Erin Jones/2019 Mod Coach - Profile Pic.jpeg" "$BASE/Erin Jones/2025 Varsity Asst. Coach - Profile Pic.jpeg"
+
+          # Blanchard, Dani
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_0937.jpeg/:/cr=t:0%25,l:29.22%25,w:41.56%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2009 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2010 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2016 Varsity Asst. Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2017 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2018 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2019 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2020 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2021 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2022 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2023 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2024 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2025 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2026 Varsity Coach - Profile Pic.jpeg"
+          cp "$BASE/Dani Blanchard/2008 JV Coach - Profile Pic.jpeg" "$BASE/Dani Blanchard/2027 Varsity Coach - Profile Pic.jpeg"
+
+          # Michaels, Katarina
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3482-a48eb11.jpeg/:/rs=w:1023,h:656" "$BASE/Katarina Michaels/2025 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV11-94ca3e8.JPG/:/cr=t:0%25,l:19.73%25,w:52.59%25,h:100%25/rs=w:2560,h:3413" "$BASE/Katarina Michaels/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Katarina Michaels/2026 JV - Profile Pic.jpg" "$BASE/Katarina Michaels/2027 JV - Profile Pic.jpg"
+
+          # DeSanti, Natalie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_7377%20copy.JPG/:/cr=t:0%25,l:25.88%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Natalie DeSanti/2024 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20DESANTI.jpeg/:/rs=w:485,cg:true,m" "$BASE/Natalie DeSanti/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/natalie.jpg/:/cr=t:18.75%25,l:18.75%25,w:62.5%25,h:62.5%25/rs=w:1200,cg:true,m" "$BASE/Natalie DeSanti/2025 Varsity - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_3768.jpg/:/cr=t:22.13%25,l:45.25%25,w:23.05%25,h:40.98%25/rs=w:740,h:987,cg:true,m" "$BASE/Natalie DeSanti/2025 Varsity - Image 1.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/492365533_1156997599774723_7917714468097947261.jpg/:/cr=t:0%25,l:4.31%25,w:50.02%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Natalie DeSanti/2025 Varsity - Image 2.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Desanti%202024.png/:/rs=w:370,cg:true,m" "$BASE/Natalie DeSanti/2025 Varsity - Image 3.png"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Smiling%20Bethlehem%20Athlete%20by%20the%20Goal.jpeg/:/rs=w:735,cg:true,m" "$BASE/Natalie DeSanti/2023 Varsity - Profile Pic.jpeg"
+
+          # Cook, Stephanie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_8766.jpeg/:/rs=w:740,cg:true,m" "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2023 Mod Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2024 Mod Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2025 Mod Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2026 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2027 JV Coach - Profile Pic.jpeg"
+          cp "$BASE/Stephanie Cook/2022 Mod Coach - Profile Pic.jpeg" "$BASE/Stephanie Cook/2027 JV Coach - Image 1.jpeg"
+
+          # Larkin, Tess
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/IMG_9541.JPG/:/rs=w:2046,h:1364" "$BASE/Tess Larkin/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV21-1058819.JPG/:/cr=t:0%25,l:22.42%25,w:47.14%25,h:100%25/rs=w:2560,h:3413" "$BASE/Tess Larkin/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Tess Larkin/2026 JV - Profile Pic.jpg" "$BASE/Tess Larkin/2027 JV - Profile Pic.jpg"
+
+          # Wood, Jackie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JACKIE.JPG/:/cr=t:0%25,l:26.96%25,w:46.08%25,h:100%25/rs=w:2560,h:3413" "$BASE/Jackie Wood/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Jackie Wood/2026 Mod - Profile Pic.jpg" "$BASE/Jackie Wood/2027 Mod - Profile Pic.jpg"
+
+          # Chrapowitzky, Grace
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20CHRAP.jpeg/:/rs=w:483,cg:true,m" "$BASE/Grace Chrapowitzky/2022 JV - Profile Pic.jpeg"
+
+          # Koennecke, Abigail
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20KOENEC.jpeg/:/rs=w:370,cg:true,m" "$BASE/Abigail Koennecke/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Koeneck2024.png/:/cr=t:0%25,l:16.9%25,w:40.59%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Abigail Koennecke/2024 JV - Profile Pic.png"
+
+          # McInerney, Riley
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20MCINI.jpeg/:/rs=w:596,cg:true,m" "$BASE/Riley McInerney/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/riley.jpeg/:/cr=t:0%25,l:40.54%25,w:50.8%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Riley McInerney/2023 JV - Profile Pic.jpeg"
+
+          # Qualia, Katherine
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV%20QAULIA.jpeg/:/rs=w:479,cg:true,m" "$BASE/Katherine Qualia/2022 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Smiling%20Lacrosse%20Player%20Portrait.jpeg/:/cr=t:0.03%25,l:0%25,w:100%25,h:99.94%25/rs=w:740,h:987,cg:true" "$BASE/Katherine Qualia/2023 Varsity - Profile Pic.jpeg"
+
+          # Brocious-Pliss, Lilly
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV5-ec28233.JPG/:/cr=t:0%25,l:19.25%25,w:61.49%25,h:100%25/rs=w:2560,h:3413" "$BASE/Lilly Brocious-Pliss/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Lilly Brocious-Pliss/2026 JV - Profile Pic.jpg" "$BASE/Lilly Brocious-Pliss/2027 JV - Profile Pic.jpg"
+
+          # Young, Alex
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/JV6-9fcd008.JPG/:/cr=t:0%25,l:17.42%25,w:56.6%25,h:100%25/rs=w:2560,h:3413" "$BASE/Alex Young/2026 JV - Profile Pic.jpg"
+          cp "$BASE/Alex Young/2026 JV - Profile Pic.jpg" "$BASE/Alex Young/2027 JV - Profile Pic.jpg"
+
+          # DeAngelo, Kara
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/KARA2.jpeg/:/cr=t:0%25,l:28.35%25,w:43.3%25,h:100%25/rs=w:2560,h:3413" "$BASE/Kara DeAngelo/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Kara DeAngelo/2026 Mod - Profile Pic.jpeg" "$BASE/Kara DeAngelo/2027 Mod - Profile Pic.jpeg"
+
+          # Bauer, Katie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/katie%20bauer-5722693.JPG/:/cr=t:0%25,l:25.8%25,w:42.07%25,h:100%25/rs=w:2560,h:3413" "$BASE/Katie Bauer/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Katie Bauer/2026 Mod - Profile Pic.jpg" "$BASE/Katie Bauer/2027 Mod - Profile Pic.jpg"
+
+          # Atkins, London
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/london-edc38ab.JPG/:/cr=t:0%25,l:29.89%25,w:40.22%25,h:100%25/rs=w:2560,h:3413" "$BASE/London Atkins/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/London Atkins/2026 Mod - Profile Pic.jpg" "$BASE/London Atkins/2027 Mod - Profile Pic.jpg"
+
+          # Villasenor, Maddie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/MADDIE.jpeg/:/cr=t:0%25,l:31.04%25,w:37.91%25,h:100%25/rs=w:2560,h:3413" "$BASE/Maddie Villasenor/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Maddie Villasenor/2026 Mod - Profile Pic.jpeg" "$BASE/Maddie Villasenor/2027 Mod - Profile Pic.jpeg"
+
+          # Ragone, Maya
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/maya.jpeg/:/cr=t:0%25,l:19.28%25,w:51.86%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Maya Ragone/2023 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/Ragaon2024.png/:/cr=t:0%25,l:41.72%25,w:39.22%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Maya Ragone/2024 JV - Profile Pic.png"
+
+          # McCann, Makaya
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/maya.png/:/cr=t:0%25,l:7.77%25,w:84.46%25,h:100%25/rs=w:642,h:856,cg:true" "$BASE/Makaya McCann/2022 Mod Orange - Profile Pic.png"
+          cp "$BASE/Makaya McCann/2022 Mod Orange - Profile Pic.png" "$BASE/Makaya McCann/2023 JV - Profile Pic.png"
+
+          # Hocolar, Mina
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/MINA-1a7cc3a.JPG/:/cr=t:0%25,l:28.91%25,w:42.19%25,h:100%25/rs=w:2560,h:3413" "$BASE/Mina Hocolar/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Mina Hocolar/2026 Mod - Profile Pic.jpg" "$BASE/Mina Hocolar/2027 Mod - Profile Pic.jpg"
+
+          # Lawlor, Morgan
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/MORGAN-6bb5d66.jpeg/:/cr=t:0%25,l:31.31%25,w:37.38%25,h:100%25/rs=w:2560,h:3413" "$BASE/Morgan Lawlor/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Morgan Lawlor/2026 Mod - Profile Pic.jpeg" "$BASE/Morgan Lawlor/2027 Mod - Profile Pic.jpeg"
+
+          # Sterrett, Nell
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/nell-414e332.JPG/:/cr=t:0%25,l:22.79%25,w:48.84%25,h:100%25/rs=w:2560,h:3413" "$BASE/Nell Sterrett/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Nell Sterrett/2026 Mod - Profile Pic.jpg" "$BASE/Nell Sterrett/2027 Mod - Profile Pic.jpg"
+
+          # Ostrander, Anna
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/OSTRANDER2.jpeg/:/cr=t:0%25,l:28.98%25,w:42.04%25,h:100%25/rs=w:2560,h:3413" "$BASE/Anna Ostrander/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Anna Ostrander/2026 Mod - Profile Pic.jpeg" "$BASE/Anna Ostrander/2027 Mod - Profile Pic.jpeg"
+
+          # Cady, Payton
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/PAYTON.jpeg/:/cr=t:0%25,l:29.48%25,w:42.8%25,h:99.99%25/rs=w:2560,h:3413" "$BASE/Payton Cady/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Payton Cady/2026 Mod - Profile Pic.jpeg" "$BASE/Payton Cady/2027 Mod - Profile Pic.jpeg"
+
+          # Perrino, Ruby
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/ruby-ffbfd1e.JPG/:/cr=t:0%25,l:28.47%25,w:43.07%25,h:100%25/rs=w:2560,h:3413" "$BASE/Ruby Perrino/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Ruby Perrino/2026 Mod - Profile Pic.jpg" "$BASE/Ruby Perrino/2027 Mod - Profile Pic.jpg"
+
+          # Buff, Sophie
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/sophs-83c6dfb.JPG/:/cr=t:0%25,l:28.6%25,w:42.8%25,h:100%25/rs=w:2560,h:3413" "$BASE/Sophie Buff/2026 Mod - Profile Pic.jpg"
+          cp "$BASE/Sophie Buff/2026 Mod - Profile Pic.jpg" "$BASE/Sophie Buff/2027 Mod - Profile Pic.jpg"
+
+          # Witko, Taylor
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/TAYLOR.jpeg/:/cr=t:0%25,l:26.41%25,w:48.31%25,h:100%25/rs=w:2560,h:3413" "$BASE/Taylor Witko/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Taylor Witko/2026 Mod - Profile Pic.jpeg" "$BASE/Taylor Witko/2027 Mod - Profile Pic.jpeg"
+
+          # Bartholomew, Tess
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/tess-b48654e.jpeg/:/cr=t:7.87%25,l:0%25,w:100%25,h:84.27%25/rs=w:687,h:916,cg:true" "$BASE/Tess Bartholomew/2022 Mod Black - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/tess2.jpeg/:/cr=t:0%25,l:34.11%25,w:47.87%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Tess Bartholomew/2023 JV - Profile Pic.jpeg"
+
+          # Symmons, Vivian
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/vivian.JPG/:/rs=w:2046,h:1364" "$BASE/Vivian Symmons/2025 Mod Orange - Profile Pic.jpg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/VIVIVAN.jpeg/:/cr=t:0%25,l:27.7%25,w:41.84%25,h:100%25/rs=w:2560,h:3413" "$BASE/Vivian Symmons/2026 Mod - Profile Pic.jpeg"
+          cp "$BASE/Vivian Symmons/2026 Mod - Profile Pic.jpeg" "$BASE/Vivian Symmons/2027 JV - Profile Pic.jpeg"
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/vivian.JPG/:/cr=t:0%25,l:25%25,w:50.01%25,h:100%25/rs=w:740,h:987,cg:true" "$BASE/Vivian Symmons/2027 JV - Image 1.jpg"
+
+          # Wise, Caroline
+          fetch "https://img1.wsimg.com/isteam/ip/11c5d450-f398-49df-b14f-87219f0aadb4/wise%2C%202024.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:600,cg:true" "$BASE/Caroline Wise/2025 Varsity Asst. Coach - Profile Pic.jpeg"
+
+      - name: Commit and push Batch 1 player photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "BC Girls Lax/Players"
+          git commit -m "Bulk import Batch 1 player folders and photos"
+          git push

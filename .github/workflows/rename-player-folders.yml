@@ -1,0 +1,40 @@
+name: Rename Player Folders to Last, First
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename-folders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Rename First Last folders to Last, First
+        run: |
+          python3 - << 'EOF'
+          import os, subprocess
+
+          base = "BC Girls Lax/Players"
+          for folder in sorted(os.listdir(base)):
+              old_path = os.path.join(base, folder)
+              if not os.path.isdir(old_path) or "," in folder:
+                  continue
+              parts = folder.rsplit(" ", 1)
+              if len(parts) != 2:
+                  continue
+              new_folder = f"{parts[1]}, {parts[0]}"
+              new_path = os.path.join(base, new_folder)
+              subprocess.run(["git", "mv", old_path, new_path], check=True)
+              print(f"Renamed: {folder} -> {new_folder}")
+          EOF
+
+      - name: Commit and push renamed folders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rename player folders to Last, First format"
+          git push
